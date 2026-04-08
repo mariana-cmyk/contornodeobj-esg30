@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Objeções - G30 Inteligência Automotiva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fffaf5; /* Fundo levemente quente */
+        }
+
+        .objection-card {
+            transition: all 0.3s ease;
+        }
+
+        .objection-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(234, 88, 12, 0.1);
+        }
+
+        .category-pill {
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .category-pill.active {
+            background-color: #ea580c; /* orange-600 */
+            color: white;
+            border-color: #ea580c;
+        }
+
+        .highlight {
+            background-color: #ffedd5; /* orange-100 */
+            font-weight: 600;
+            color: #9a3412; /* orange-900 */
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-orange-600 text-white py-8 px-4 shadow-lg border-b-4 border-orange-700">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div class="text-center md:text-left mb-4 md:mb-0">
+                <h1 class="text-3xl font-black tracking-tighter">G30 <span class="font-light">INTELIGÊNCIA AUTOMOTIVA</span></h1>
+                <p class="text-orange-100 uppercase tracking-widest text-sm font-semibold">Manual de Contorno de Objeções</p>
+            </div>
+            <div class="relative w-full md:w-96">
+                <input type="text" id="searchInput" placeholder="Buscar objeção (ex: preço, taxa)..." 
+                       class="w-full py-3 px-12 rounded-full text-gray-900 focus:outline-none focus:ring-4 focus:ring-orange-300 shadow-inner border-none">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-4 text-orange-500"></i>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto p-4 md:p-8">
+        
+        <!-- Categorias -->
+        <div class="flex flex-wrap gap-2 mb-8 justify-center">
+            <span class="category-pill active bg-white border border-orange-200 px-4 py-2 rounded-full text-sm font-bold hover:bg-orange-50" onclick="filterCategory('all')">Todas</span>
+            <span class="category-pill bg-white border border-orange-200 px-4 py-2 rounded-full text-sm font-bold hover:bg-orange-50" onclick="filterCategory('preco')">Preço e Valor</span>
+            <span class="category-pill bg-white border border-orange-200 px-4 py-2 rounded-full text-sm font-bold hover:bg-orange-50" onclick="filterCategory('usado')">Avaliação de Usado</span>
+            <span class="category-pill bg-white border border-orange-200 px-4 py-2 rounded-full text-sm font-bold hover:bg-orange-50" onclick="filterCategory('financiamento')">Financiamento</span>
+            <span class="category-pill bg-white border border-orange-200 px-4 py-2 rounded-full text-sm font-bold hover:bg-orange-50" onclick="filterCategory('tempo')">Tempo e Decisão</span>
+            <span class="category-pill bg-white border border-orange-200 px-4 py-2 rounded-full text-sm font-bold hover:bg-orange-50" onclick="filterCategory('veiculo')">O Veículo</span>
+        </div>
+
+        <!-- Grid de Objeções -->
+        <div id="objectionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- As objeções serão inseridas via JavaScript -->
+        </div>
+
+        <div id="noResults" class="hidden text-center py-20">
+            <i class="fa-regular fa-face-frown text-5xl text-orange-200 mb-4"></i>
+            <p class="text-xl text-gray-400 font-medium">Nenhuma objeção encontrada para sua busca.</p>
+        </div>
+    </main>
+
+    <footer class="bg-white border-t border-orange-100 mt-12 py-10 text-center">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-orange-600 font-bold mb-2 text-lg">G30 INTELIGÊNCIA AUTOMOTIVA</h2>
+            <p class="text-gray-500 text-sm italic">"Vender não é sobre o que você vende, mas sobre quem você ajuda."</p>
+            <div class="mt-4 flex justify-center space-x-4 text-orange-300">
+                <i class="fa-solid fa-car"></i>
+                <i class="fa-solid fa-gauge-high"></i>
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const objections = [
+            // CATEGORIA: PREÇO E VALOR
+            { cat: 'preco', obj: "Está muito caro.", res: "Eu entendo que o valor é um investimento. Na G30, focamos na inteligência automotiva: este carro tem o melhor custo-benefício da categoria e um histórico impecável. Qual valor você projetou investir hoje?" },
+            { cat: 'preco', obj: "Vi um igual mais barato em outra loja.", res: "O mercado tem muitas opções, mas a qualidade G30 é única. Nossos veículos passam por perícia rigorosa. O outro tem garantia de 1 ano e laudo cautelar aprovado como o nosso?" },
+            { cat: 'preco', obj: "Não tenho todo esse dinheiro.", res: "Não se preocupe! Nossa inteligência financeira permite ajustar a entrada ou as parcelas para que o carro caiba no seu planejamento mensal sem apertos." },
+            { cat: 'preco', obj: "O desconto foi muito baixo.", res: "Trabalhamos com o preço real de mercado. O 'desconto' que outras lojas dão muitas vezes já está embutido num preço inflado. Aqui o valor é justo e o carro é superior." },
+            { cat: 'preco', obj: "Vou esperar o preço baixar.", res: "O mercado de seminovos de qualidade está em alta. Um carro nesse estado na G30 costuma ser vendido em menos de 48 horas. Vale o risco de perder essa unidade?" },
+            { cat: 'preco', obj: "A manutenção desse carro é cara.", res: "Pelo contrário! Esse modelo é um dos 'queridinhos' da G30 justamente pela mecânica confiável e peças acessíveis. É um investimento inteligente." },
+            { cat: 'preco', obj: "O seguro dele deve ser uma fortuna.", res: "Fazemos a cotação agora! Como este carro tem baixo índice de sinistro, o seguro costuma ser surpreendentemente barato. Vamos conferir?" },
+            { cat: 'preco', obj: "Achei o valor da parcela alto.", res: "A parcela é o que te separa da segurança da sua família. Se dividirmos por dia, custa menos que um lanche. O conforto de um G30 vale esse investimento diário?" },
+            { cat: 'preco', obj: "Não quero pagar juros.", res: "Entendo, mas considere que o carro na garagem te dá liberdade agora. A valorização do veículo e a inflação podem superar o custo do financiamento no longo prazo." },
+
+            // CATEGORIA: AVALIAÇÃO DE USADO
+            { cat: 'usado', obj: "Meu carro vale mais que isso na FIPE.", res: "A FIPE é um termômetro, mas a G30 avalia o mercado real. Consideramos a liquidez e os custos para deixar seu carro no padrão de revenda G30 com garantia total." },
+            { cat: 'usado', obj: "Na outra loja pagaram mais no meu usado.", res: "Cuidado com 'maquiagem' de números. Algumas lojas aumentam o seu usado mas não dão margem de negociação no carro novo. Na G30, a conta é transparente e final." },
+            { cat: 'usado', obj: "Vou vender no particular primeiro.", res: "No particular você perde tempo, segurança e a chance de pegar este carro agora. Na G30, você entrega a chave do velho e sai com o novo na hora." },
+            { cat: 'usado', obj: "Meu carro está impecável, vale mais.", res: "Seu carro realmente está acima da média! Por isso, usei minha autonomia na G30 para te dar o bônus máximo na avaliação. Vamos fechar?" },
+            { cat: 'usado', obj: "A avaliação foi muito baixa.", res: "Nossa avaliação é baseada em dados reais de mercado. Estamos assumindo todos os riscos de manutenção e transferência para você ter comodidade total." },
+
+            // CATEGORIA: FINANCIAMENTO
+            { cat: 'financiamento', obj: "A taxa de juros está alta.", res: "Como a G30 é uma inteligência automotiva, temos convênios com taxas que o seu banco muitas vezes não consegue. Consegui uma condição especial para este CPF." },
+            { cat: 'financiamento', obj: "Não gosto de fazer dívidas longas.", res: "Podemos fazer um plano curto ou um plano com parcelas balão, onde você quita no final com o valor da venda do próprio carro. O que acha?" },
+            { cat: 'financiamento', obj: "Vou ver com meu banco primeiro.", res: "O banco de varejo não entende de carros como a G30. Nossa aprovação é focada no veículo, o que garante taxas muito mais saudáveis e rápidas." },
+            { cat: 'financiamento', obj: "Meu crédito não é muito bom.", res: "A G30 tem inteligência para buscar o banco certo para cada perfil. Vamos submeter sua ficha? Muitas vezes o sistema surpreende positivamente." },
+            { cat: 'financiamento', obj: "Quero dar meu carro de entrada e não quero parcelas.", res: "Temos modelos que se encaixam exatamente no valor do seu usado ou podemos parcelar a diferença no cartão sem comprometer sua renda mensal." },
+
+            // CATEGORIA: TEMPO E DECISÃO
+            { cat: 'tempo', obj: "Vou pensar e te aviso.", res: "Perfeito, pensar é importante. Mas o que te impede de levar esse G30 hoje? Se for o preço ou a parcela, eu posso tentar uma última cartada com meu gerente agora." },
+            { cat: 'tempo', obj: "Tenho que falar com minha esposa/marido.", res: "A família é prioridade. Quer que eu leve o carro até vocês? Ou prefere fazer uma chamada de vídeo para eu mostrar os detalhes de segurança para ela/ele?" },
+            { cat: 'tempo', obj: "Não tenho pressa para comprar.", res: "Ter paciência é bom, mas o mercado não espera. Carros com essa procedência G30 são raros. Se você gostou, não deixe para amanhã o que pode ser seu hoje." },
+            { cat: 'tempo', obj: "Estou apenas olhando.", res: "O olhar é o começo do sonho! Na G30, ajudamos você a transformar o 'olhar' na melhor escolha técnica para sua necessidade. O que você busca em um carro?" },
+            { cat: 'tempo', obj: "Vou esperar o feirão do mês que vem.", res: "Historicamente, os preços sobem antes dos feirões para simular descontos. A oportunidade real, com o estoque G30 completo, é este exato momento." },
+            { cat: 'tempo', obj: "Preciso de uns dois dias.", res: "Entendo. Para garantir que este carro não seja vendido nesse meio tempo, você aceita deixar um sinal de reserva reembolsável? Assim garantimos sua prioridade." },
+
+            // CATEGORIA: O VEÍCULO
+            { cat: 'veiculo', obj: "A quilometragem está alta.", res: "Na inteligência automotiva, olhamos a manutenção, não só os números. Este carro era de estrada, motor sempre em temperatura ideal. Está mais novo que muitos de baixa km de cidade." },
+            { cat: 'veiculo', obj: "Não gostei dessa cor.", res: "Esta cor é estratégica: esconde sujeira e tem a melhor aceitação na hora da revenda futura. Além disso, o acabamento G30 deixa o visual muito imponente." },
+            { cat: 'veiculo', obj: "O porta-malas é pequeno.", res: "Ele otimiza muito bem o espaço interno. Se precisar de volume extra ocasionalmente, existem soluções inteligentes. O prazer de dirigir esse modelo compensa esse detalhe, não acha?" },
+            { cat: 'veiculo', obj: "Esse carro bebe muito combustível.", res: "Este motor é de última geração, focado em eficiência. Se compararmos com o conforto e potência que ele entrega, ele é extremamente econômico no seu segmento." },
+            { cat: 'veiculo', obj: "Dizem que esse câmbio dá problema.", res: "Aqui na G30 só trabalhamos com as versões que já passaram por atualizações de fábrica. Você tem nossa garantia total para rodar com tranquilidade." },
+            { cat: 'veiculo', obj: "O espaço traseiro é apertado.", res: "Ele prioriza a ergonomia de quem dirige e o espaço do porta-malas. Vamos testar o ajuste dos bancos? Muitas vezes é só uma questão de posicionamento." },
+            { cat: 'veiculo', obj: "O carro tem um detalhe no para-choque.", res: "A G30 preza pela transparência. Esse detalhe será entregue 100% corrigido antes de você levar o carro, sem custos extras." },
+            { cat: 'veiculo', obj: "Não conheço bem essa marca.", res: "É uma marca que investe pesado em tecnologia. Na G30, selecionamos os melhores modelos dessa fabricante porque confiamos no produto. Vamos testar?" },
+            { cat: 'veiculo', obj: "O interior é muito simples.", res: "Simplicidade aqui significa durabilidade. É um interior 'guerra' que não faz barulho com o tempo e é muito fácil de limpar. Foco na inteligência do uso." },
+            { cat: 'veiculo', obj: "É muito baixo, vai raspar em tudo.", res: "A aerodinâmica é focada em estabilidade. Nas nossas ruas, basta uma condução consciente. A economia de combustível que esse design gera é enorme." },
+
+            // ADICIONAIS G30
+            { cat: 'veiculo', obj: "O pneu está gasto.", res: "Negócio fechado agora? Eu providencio a troca ou um voucher para você colocar pneus novos da sua preferência. O que prefere?" },
+            { cat: 'tempo', obj: "Vou ver outros carros antes.", res: "Você deve pesquisar. Mas a confiança que a marca G30 passa você não encontrará em qualquer lugar. Se eu melhorar a taxa de juros, fechamos agora?" },
+            { cat: 'preco', obj: "Não consigo dar entrada agora.", res: "Temos planos sem entrada para perfis selecionados ou parcelamento da entrada no cartão em até 21x. Vamos consultar sua inteligência financeira?" },
+            { cat: 'usado', obj: "O avaliador demorou muito.", res: "Peço desculpas. Na G30, a avaliação é técnica e detalhada para que possamos pagar o preço máximo possível com segurança para você." },
+            { cat: 'veiculo', obj: "Esse carro é muito visado para roubo.", res: "A tecnologia de segurança dele é superior. Além disso, nossos parceiros de seguro oferecem rastreadores gratuitos para este modelo hoje." },
+            { cat: 'preco', obj: "O IPVA está vencendo.", res: "Não se preocupe! Faz parte da nossa negociação G30: entregamos o carro com o IPVA quitado para você não ter gastos imediatos." },
+            { cat: 'financiamento', obj: "Não quero alienar o veículo.", res: "Podemos trabalhar com crédito pessoal ou parcelamento via cartão de crédito, mantendo o documento livre de gravames." },
+            { cat: 'veiculo', obj: "O painel é digital demais, não gosto.", res: "É um caminho sem volta! A tecnologia digital te dá mais informações e segurança. Eu te dou um treinamento rápido de 10 minutos agora e você vai dominar tudo." },
+            { cat: 'tempo', obj: "Preciso de um carro para ontem.", res: "A G30 é ágil. Se fecharmos agora, nossa equipe de despachante agiliza tudo para você sair de carro novo no menor tempo possível." },
+            { cat: 'preco', obj: "Minha proposta é X (muito abaixo).", res: "Eu adoraria fazer por esse preço, mas a qualidade G30 tem um custo. Chegue um pouco mais perto do meu valor e eu te dou o tanque cheio e o polimento técnico." },
+            { cat: 'veiculo', obj: "O carro é muito grande.", res: "Carros grandes são mais seguros e confortáveis em viagens. A câmera de ré torna ele tão fácil de manobrar quanto um compacto. Quer tentar?" },
+            { cat: 'tempo', obj: "Vou esperar virar o ano.", res: "Janeiro traz reajustes de tabela e impostos. O momento inteligente de comprar é dezembro, aproveitando o estoque atual e taxas de fim de ano." },
+            { cat: 'veiculo', obj: "O carro é de leilão?", res: "Na G30, leilão é proibido. Nosso selo de qualidade garante procedência 100% de concessionária ou particular selecionado, com laudo." },
+            { cat: 'veiculo', obj: "Sinto um barulho estranho.", res: "Sua percepção é ótima. Vamos levar ao nosso técnico agora. Se houver algo, resolvemos antes da entrega. Transparência total G30." },
+            { cat: 'financiamento', obj: "Quero pagar em 60x.", res: "Podemos fazer, mas a G30 recomenda 48x para você pagar menos juros totais. Vamos comparar os dois cenários e você decide o mais inteligente?" },
+            { cat: 'preco', obj: "A economia está incerta.", res: "Exatamente por isso você deve investir em um ativo sólido. O carro seminovo é uma reserva de valor que você usufrui todos os dias." }
+        ];
+
+        const grid = document.getElementById('objectionsGrid');
+        const searchInput = document.getElementById('searchInput');
+        const noResults = document.getElementById('noResults');
+        const pills = document.querySelectorAll('.category-pill');
+
+        let currentCategory = 'all';
+
+        function renderObjections(filter = '') {
+            grid.innerHTML = '';
+            let count = 0;
+            const searchTerm = filter.toLowerCase();
+
+            objections.forEach(item => {
+                const matchesSearch = item.obj.toLowerCase().includes(searchTerm) || item.res.toLowerCase().includes(searchTerm);
+                const matchesCategory = currentCategory === 'all' || item.cat === currentCategory;
+
+                if (matchesSearch && matchesCategory) {
+                    count++;
+                    const card = document.createElement('div');
+                    card.className = 'objection-card bg-white p-6 rounded-xl border border-orange-100 shadow-sm flex flex-col h-full';
+                    
+                    // Highlighting
+                    let displayObj = item.obj;
+                    let displayRes = item.res;
+                    if(searchTerm && searchTerm.length > 2) {
+                        const reg = new RegExp(`(${searchTerm})`, 'gi');
+                        displayObj = item.obj.replace(reg, '<span class="highlight">$1</span>');
+                        displayRes = item.res.replace(reg, '<span class="highlight">$1</span>');
+                    }
+
+                    card.innerHTML = `
+                        <div class="mb-4">
+                            <span class="text-[10px] font-black uppercase tracking-widest text-orange-700 bg-orange-100 px-2 py-1 rounded border border-orange-200">${item.cat}</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-3 flex items-start leading-tight">
+                            <i class="fa-solid fa-triangle-exclamation text-orange-500 mt-1 mr-2 flex-shrink-0"></i>
+                            "${displayObj}"
+                        </h3>
+                        <div class="bg-orange-50/50 p-4 rounded-lg border-l-4 border-orange-500 flex-grow">
+                            <p class="text-gray-700 leading-relaxed">
+                                <span class="font-bold text-orange-600 block mb-1 text-xs uppercase">Inteligência G30:</span>
+                                ${displayRes}
+                            </p>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                }
+            });
+
+            noResults.classList.toggle('hidden', count > 0);
+        }
+
+        function filterCategory(cat) {
+            currentCategory = cat;
+            pills.forEach(p => {
+                p.classList.remove('active');
+                if(p.getAttribute('onclick').includes(`'${cat}'`)) {
+                    p.classList.add('active');
+                }
+            });
+            renderObjections(searchInput.value);
+        }
+
+        searchInput.addEventListener('input', (e) => {
+            renderObjections(e.target.value);
+        });
+
+        // Inicialização
+        renderObjections();
+
+    </script>
+</body>
+</html>
